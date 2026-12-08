@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuscaFarma</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+    <h1>💊 BuscaFarma</h1>
+
+    <div class="acoes-topo">
+        <button id="btn-tema" class="botao claro">🌙 Tema escuro</button>
+        <button id="btn-sair" class="botao claro escondido">Sair</button>
+    </div>
+</header>
+
+<nav id="menu" class="menu escondido">
+    <button class="link-menu" data-tela="inicio">Início</button>
+    <button class="link-menu" data-tela="catalogo">Medicamentos</button>
+    <button class="link-menu" data-tela="favoritos">⭐ Favoritos</button>
+</nav>
+
+<main>
+
+    <section id="tela-login" class="tela">
+        <div class="cartao login">
+            <h2 id="titulo-formulario">Entrar</h2>
+            <p class="subtitulo">Acesse sua farmácia digital.</p>
+
+            <form id="form-login">
+                <label for="email-login">E-mail</label>
+                <input id="email-login" type="email" placeholder="Digite seu e-mail" required>
+
+                <label for="senha-login">Senha</label>
+                <input id="senha-login" type="password" placeholder="Digite sua senha" required>
+
+                <button class="botao principal" type="submit">Entrar</button>
+            </form>
+
+            <form id="form-cadastro" class="escondido">
+                <label for="nome-cadastro">Nome</label>
+                <input id="nome-cadastro" type="text" placeholder="Digite seu nome" required>
+
+                <label for="email-cadastro">E-mail</label>
+                <input id="email-cadastro" type="email" placeholder="Digite seu e-mail" required>
+
+                <label for="senha-cadastro">Senha</label>
+                <input id="senha-cadastro" type="password" minlength="6" placeholder="Mínimo de 6 caracteres" required>
+
+                <button class="botao principal" type="submit">Criar conta</button>
+            </form>
+
+            <p id="mensagem-login" class="mensagem"></p>
+
+            <p id="troca-formulario" class="troca">
+                Ainda não tem conta?
+                <button id="btn-trocar" type="button">Cadastre-se</button>
+            </p>
+        </div>
+    </section>
+
+    <section id="tela-inicio" class="tela escondido">
+        <div class="destaque">
+            <h2>Bem-vindo à BuscaFarma!</h2>
+            <p>Um espaço simples para pesquisar e consultar informações sobre medicamentos.</p>
+            <button id="btn-ir-catalogo" class="botao principal">Pesquisar medicamentos</button>
+        </div>
+
+        <div class="cartao">
+            <h3>Sobre o projeto</h3>
+            <p>A BuscaFarma utiliza a API pública RxNorm para consultar nomes de medicamentos.</p>
+            <p>Este site é um projeto acadêmico demonstrativo e não substitui a orientação de profissionais de saúde.</p>
+        </div>
+    </section>
+
+    <section id="tela-catalogo" class="tela escondido">
+        <div class="cartao">
+            <h2>Catálogo de medicamentos</h2>
+            <p class="subtitulo">Digite o nome de um medicamento para consultar a API RxNorm.</p>
+
+            <form id="form-busca" class="busca">
+                <input id="campo-busca" type="search" placeholder="Ex.: paracetamol" required>
+                <button class="botao principal" type="submit">Buscar</button>
+            </form>
+
+            <p id="status-busca" class="mensagem"></p>
+            <div id="resultados" class="resultados"></div>
+        </div>
+    </section>
+
+    <section id="tela-favoritos" class="tela escondido">
+        <div class="cartao">
+            <h2>⭐ Meus favoritos</h2>
+            <p class="subtitulo">Aqui estão os medicamentos que você marcou com uma estrela.</p>
+            <div id="lista-favoritos" class="resultados"></div>
+            <p id="mensagem-favoritos" class="mensagem"></p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    BuscaFarma — Projeto acadêmico
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
